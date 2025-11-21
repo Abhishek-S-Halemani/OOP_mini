@@ -1,0 +1,22 @@
+[build]
+  base = "backend"
+  command = "npm install"
+  functions = "../netlify/functions"
+  publish = "."
+
+[dev]
+  base = "backend"
+  command = "npm run dev"
+  port = 5000
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
